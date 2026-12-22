@@ -19,6 +19,7 @@ __pycache__/
 
 # Local databases and database backups
 *.db
+!backend/production_seed.db
 *.db-wal
 *.db-shm
 *.sqlite
