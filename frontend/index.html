@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JNTUH Results &mdash; Semester Marks, SGPA &amp; CGPA</title>
+  <meta name="description" content="Check JNTUH semester results across all regulations and years with automatic SGPA, CGPA, backlog tracking, and attempt history." />
+  <link rel="stylesheet" href="styles.css" />
+  <!--
+    Google AdSense script (uncomment and replace ca-pub-XXXXXXXXXXXXXXXX after approval):
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+            crossorigin="anonymous"></script>
+  -->
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/">
+        <span class="logo-mark" aria-hidden="true">JR</span>
+        <span class="brand-text">
+          <strong>JNTUH Results</strong>
+          <small>All Years &bull; B.Tech, B.Pharm, M.Tech, M.Pharm, MBA, MCA</small>
+        </span>
+      </a>
+      <button id="printTopBtn" class="btn-ghost hidden" type="button">Print</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="search-section">
+      <h1>Check Your Semester Results</h1>
+      <p class="subtitle">Enter your 10-character hall ticket number for your consolidated mark sheet, SGPA, CGPA, and backlogs.</p>
+
+      <form id="searchForm" class="search-form" autocomplete="off">
+        <input
+          id="rollInput"
+          type="text"
+          maxlength="10"
+          placeholder="Enter Hall Ticket Number (e.g. 22XX1A0501)"
+          aria-label="Hall Ticket Number"
+          required
+        />
+        <button id="submitBtn" class="btn-primary" type="submit">Get Result</button>
+      </form>
+    </section>
+
+    <div id="statusBanner" class="banner hidden" role="status"></div>
+
+    <!-- Result container (view switcher + AdSense slots appear after fetching results) -->
+    <section id="resultSection" class="hidden">
+      <div class="view-bar">
+        <div class="view-pills" role="tablist" aria-label="Result view">
+          <button class="pill active" data-view="academic" type="button">Consolidated</button>
+          <button class="pill" data-view="all" type="button">All Attempts</button>
+          <button class="pill" data-view="backlogs" type="button">Backlogs</button>
+        </div>
+        <button id="printBtn" class="btn-outline" type="button">Download / Print PDF</button>
+      </div>
+
+      <div id="studentHeader"></div>
+
+      <!-- AdSense Unit 1: Directly after summary card, before semester tables -->
+      <div class="ad-wrapper" aria-label="Advertisement">
+        <span class="ad-label">Advertisement</span>
+        <!-- Replace this box with your AdSense <ins class="adsbygoogle"> tag after approval -->
+        <div class="ad-slot" data-ad-unit="result-top">
+          Google AdSense Responsive Display Ad (After Result Header)
+        </div>
+      </div>
+
+      <div id="resultBody"></div>
+
+      <!-- Professional disclaimer directly below the results -->
+      <aside class="result-disclaimer" role="note" aria-label="Result Disclaimer">
+        <strong>Disclaimer:</strong> The results displayed above are retrieved directly from the JNTUH results portal for convenient student reference. While we take reasonable care to present this information accurately and promptly, we are not responsible for any discrepancies, omissions, delays, or errors in the fetched data or computed SGPA/CGPA values. Always verify final grades and marks memos with the official University Examination Branch.
+      </aside>
+
+      <!-- AdSense Unit 2: Directly after result tables -->
+      <div class="ad-wrapper" aria-label="Advertisement">
+        <span class="ad-label">Advertisement</span>
+        <!-- Replace this box with your AdSense <ins class="adsbygoogle"> tag after approval -->
+        <div class="ad-slot" data-ad-unit="result-bottom">
+          Google AdSense In-Content / Multiplex Ad (Below Results)
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Independent student results portal &bull; Always cross-check final transcripts with university records.</p>
+      <nav class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

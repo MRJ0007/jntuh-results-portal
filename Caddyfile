@@ -1,0 +1,12 @@
+# Replace yourdomain.in with your real domain before running `docker compose up -d`
+yourdomain.in, www.yourdomain.in {
+    encode zstd gzip
+
+    header {
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "SAMEORIGIN"
+        Referrer-Policy "strict-origin-when-cross-origin"
+    }
+
+    reverse_proxy portal:8000
+}

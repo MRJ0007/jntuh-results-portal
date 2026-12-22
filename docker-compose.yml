@@ -1,0 +1,34 @@
+services:
+  portal:
+    build: .
+    container_name: jntuh-portal
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env.prod
+    environment:
+      DB_PATH: /data/jntuh_portal.db
+      ENABLE_BACKGROUND_POLLING: "true"
+      NOTIFICATION_POLL_INTERVAL_SECONDS: "60"
+    volumes:
+      - portal_data:/data
+    expose:
+      - "8000"
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: jntuh-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - portal
+
+volumes:
+  portal_data:
+  caddy_data:
+  caddy_config:
