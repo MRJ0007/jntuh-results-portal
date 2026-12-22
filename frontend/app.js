@@ -1,5 +1,5 @@
 // Set API_BASE to your backend domain when hosting the frontend separately.
-const API_BASE = "";
+const API_BASE = "https://jntuh-results-portal.onrender.com";
 
 let currentRoll = "";
 let currentView = "academic";
