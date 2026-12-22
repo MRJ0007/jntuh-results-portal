@@ -1,6 +1,7 @@
 import asyncio
 from contextlib import asynccontextmanager
 import logging
+import shutil
 from pathlib import Path
 from typing import Any
 
@@ -23,6 +24,7 @@ from aggregator import (
 from config import (
     ADMIN_KEY,
     API_ACCESS_KEY,
+    DB_PATH,
     ENABLE_BACKGROUND_POLLING,
     NOTIFICATION_POLL_INTERVAL_SECONDS,
 )
@@ -44,6 +46,14 @@ from scraper import (
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
 logger = logging.getLogger("jntuh_portal.api")
+def restore_production_seed():
+    db_path = Path(DB_PATH)
+    seed_path = Path("/app/production_seed.db")
+
+    if not db_path.exists() and seed_path.exists():
+        db_path.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(seed_path, db_path)
+        logger.info("Production seed database restored.")
 
 cache = TTLCache()
 worker_queue = BackgroundScrapeQueue(cache)
@@ -71,6 +81,7 @@ async def _poll_notifications_loop() -> None:
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
+    restore_production_seed()
     await init_db()
     await init_http_session()
     worker_queue.start()
@@ -92,7 +103,7 @@ app = FastAPI(title="JNTUH Results API", version="1.0.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=["https://jntuh-results-portal-frontend.vercel.app"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -369,7 +380,7 @@ async def admin_mirror_status():
     return {"workingMirror": mirror}
 
 
-@app.post("/api/demo/seed")
+@app.post("/api/demo/seed", dependencies=[Depends(require_admin_key)])
 async def seed_demo_data():
     """Insert synthetic demo records so you can test the UI without hitting JNTUH servers."""
     demo_exams = [

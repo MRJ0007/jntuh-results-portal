@@ -78,7 +78,7 @@ async def init_http_session() -> aiohttp.ClientSession:
             limit_per_host=SCRAPE_CONCURRENCY,
             ttl_dns_cache=300,
             keepalive_timeout=30,
-            ssl=False,
+            ssl=True,
         )
         timeout = aiohttp.ClientTimeout(total=REQUEST_TIMEOUT_SECONDS, connect=3)
         headers = {

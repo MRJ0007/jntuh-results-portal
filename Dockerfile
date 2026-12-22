@@ -14,6 +14,7 @@ COPY frontend/ ./frontend/
 
 # Strip any local dev database / virtualenv if accidentally copied.
 RUN rm -rf /app/backend/.venv /app/backend/*.db /app/backend/*.db-wal /app/backend/*.db-shm /app/backend/.env
+COPY backend/production_seed.db /app/production_seed.db
 
 RUN mkdir -p /data
 

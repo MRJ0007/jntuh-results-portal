@@ -13,6 +13,7 @@
 
 # Local databases
 **/*.db
+!backend/production_seed.db
 **/*.db-wal
 **/*.db-shm
 **/*.sqlite
